@@ -32,13 +32,13 @@
     }
 
     .brand-header h1 {
-      font-size: 26px;
+      font-size: 25px;
       color: #00d285;
       line-height: 1.4;
     }
 
     .brand-header p {
-      font-size: 14px;
+      font-size: 13px;
       color: #a1a5b7;
       margin-top: 4px;
     }
@@ -46,7 +46,7 @@
     .card-box {
       background-color: #21222c;
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
       margin-bottom: 16px;
     }
@@ -55,15 +55,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn-red {
       background-color: #ef4454;
       color: #ffffff;
       border: none;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: bold;
@@ -80,21 +81,16 @@
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 8px;
-      transition: 0.2s;
-    }
-
-    .btn-green-grad:hover {
-      opacity: 0.92;
+      margin-top: 6px;
     }
 
     .section-title {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-title h2 {
-      font-size: 22px;
+      font-size: 21px;
       margin-bottom: 6px;
     }
 
@@ -105,30 +101,25 @@
 
     .input-field {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid #323444;
       background-color: #181920;
       color: #ffffff;
       font-size: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       outline: none;
     }
 
-    .input-field:focus {
-      border-color: #00d285;
-    }
-
-    /* شريط التنقل بين أقسام النظام */
     .nav-tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .nav-tab {
       flex: 1;
-      padding: 11px;
+      padding: 10px;
       border-radius: 12px;
       border: 1px solid #323444;
       background-color: #181920;
@@ -145,21 +136,20 @@
       border-color: #00d285;
     }
 
-    /* بطاقة نتيجة بحث العضو للمشرف */
     .member-result-card {
       background-color: #181920;
       border: 1px solid #00d285;
       border-radius: 14px;
-      padding: 16px;
-      margin-top: 12px;
+      padding: 14px;
+      margin-top: 10px;
     }
 
     .member-row {
       display: flex;
       justify-content: space-between;
-      padding: 7px 0;
+      padding: 6px 0;
       border-bottom: 1px solid #282a36;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .member-row:last-child {
@@ -171,20 +161,19 @@
       font-weight: bold;
     }
 
-    /* تبويبات العملات والأقسام في الكتالوج */
     .currency-tabs, .category-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .tab-btn {
       background-color: #181920;
       color: #b5b8c5;
       border: 1px solid #2e303e;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       font-size: 12px;
       cursor: pointer;
@@ -213,7 +202,7 @@
     .product-card {
       background-color: #181920;
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -222,7 +211,7 @@
     }
 
     .product-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       margin-bottom: 4px;
     }
@@ -240,15 +229,15 @@
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     .product-price {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       color: #00d285;
       text-align: left;
-      min-width: 90px;
+      min-width: 85px;
     }
 
     .alert-msg {
@@ -278,8 +267,8 @@
 
     .footer {
       text-align: center;
-      margin-top: 18px;
-      font-size: 13px;
+      margin-top: 16px;
+      font-size: 12px;
       color: #8b8fa3;
     }
   </style>
@@ -287,16 +276,15 @@
 <body>
 
 <div class="app-container">
-  <!-- العنوان العلوي -->
   <div class="brand-header">
     <h1>تطبيق مشرفي ورواد DXN</h1>
     <p>إدارة الأعضاء، النقاط والمنتجات بكل احترافية</p>
   </div>
 
-  <!-- 1. شاشة تسجيل الدخول (رقم التلفون ورقم العضوية فقط) -->
+  <!-- شاشة الدخول -->
   <div id="loginSection" class="card-box">
     <div class="top-bar">
-      <button class="btn-red" onclick="switchView( catalogDirect )">📦 تصفح الكتالوج مباشرة</button>
+      <button type="button" class="btn-red" onclick="openCatalogNow()">📦 تصفح الكتالوج مباشرة</button>
     </div>
 
     <div class="section-title">
@@ -306,26 +294,25 @@
 
     <div id="loginAlert" class="alert-msg"></div>
 
-    <input type="tel" id="loginPhone" class="input-field" placeholder="رقم التلفون (مثال: 77XXXXXXX)" />
-    <input type="text" id="loginMemberId" class="input-field" placeholder="رقم العضوية في DXN (مثال: 820XXXXXX)" />
+    <input type="tel" id="loginPhone" class="input-field" value="778408430" placeholder="رقم التلفون" />
+    <input type="text" id="loginMemberId" class="input-field" value="830359827" placeholder="رقم العضوية في DXN" />
 
-    <button class="btn-green-grad" onclick="handleLogin()">دخول للنظام</button>
+    <button type="button" class="btn-green-grad" onclick="loginNow()">دخول للنظام</button>
   </div>
 
-  <!-- 2. لوحة النظام الرئيسية (بعد الدخول أو تصفح الكتالوج) -->
+  <!-- لوحة النظام -->
   <div id="dashboardSection" class="hidden">
     <div class="top-bar">
-      <button class="btn-red" onclick="logout()">⬅ العودة للرئيسية</button>
-      <span id="welcomeUser" style="font-size: 13px; color: #00d285;"></span>
+      <button type="button" class="btn-red" onclick="backToLogin()">⬅ العودة للرئيسية</button>
+      <span id="welcomeUser" style="font-size: 12px; color: #00d285;"></span>
     </div>
 
-    <!-- أزرار التنقل بين مراقبة الأعضاء والكتالوج -->
     <div class="nav-tabs">
-      <button id="tabSupervisor" class="nav-tab active" onclick="showMainTab( supervisor )">📊 مراقبة نقاط الأعضاء</button>
-      <button id="tabCatalog" class="nav-tab" onclick="showMainTab( catalog )">📦 كتالوج المنتجات (46)</button>
+      <button type="button" id="tabSupervisor" class="nav-tab active" onclick="showTab( supervisor )">📊 مراقبة نقاط الأعضاء</button>
+      <button type="button" id="tabCatalog" class="nav-tab" onclick="showTab( catalog )">📦 كتالوج المنتجات (46)</button>
     </div>
 
-    <!-- قسم مراقبة المشرف لنقاط الأعضاء -->
+    <!-- قسم المشرف -->
     <div id="supervisorView" class="card-box">
       <div class="section-title">
         <h2>مراقبة نقاط الأعضاء (للمشرفين)</h2>
@@ -333,52 +320,51 @@
       </div>
 
       <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-        <input type="text" id="searchMemberInput" class="input-field" style="margin-bottom: 0;" placeholder="أدخل رقم العضوية (مثال: 820111222)" />
-        <button class="btn-red" style="background-color: #00d285; color: #111; white-space: nowrap;" onclick="searchMemberPV()">🔍 فحص</button>
+        <input type="text" id="searchMemberInput" class="input-field" style="margin-bottom: 0;" placeholder="رقم العضوية (مثال: 820111222 أو 830359827)" />
+        <button type="button" class="btn-red" style="background-color: #00d285; color: #111; white-space: nowrap;" onclick="searchMemberPV()">🔍 فحص</button>
       </div>
 
       <div id="memberResultArea"></div>
 
-      <hr style="border: 0; border-top: 1px solid #323444; margin: 20px 0;" />
+      <hr style="border: 0; border-top: 1px solid #323444; margin: 18px 0;" />
 
-      <!-- نموذج إضافة أو تحديث نقاط عضو من قبل المشرف -->
       <div class="section-title">
-        <h3 style="font-size: 17px; color: #f5b041;">➕ إضافة / تحديث بيانات ونقاط عضو</h3>
+        <h3 style="font-size: 16px; color: #f5b041;">➕ إضافة / تحديث بيانات ونقاط عضو</h3>
       </div>
       <div id="adminSaveAlert" class="alert-msg"></div>
 
-      <input type="text" id="newMemId" class="input-field" placeholder="رقم عضوية العضو (مثال: 820555666)" />
+      <input type="text" id="newMemId" class="input-field" placeholder="رقم عضوية العضو" />
       <input type="text" id="newMemName" class="input-field" placeholder="اسم العضو الثلاثي" />
       <input type="tel" id="newMemPhone" class="input-field" placeholder="رقم تلفون العضو" />
-      <input type="text" id="newMemRank" class="input-field" placeholder="الرتبة (مثال: موزع، وكيل نجم، نجم ياقوتي)" />
+      <input type="text" id="newMemRank" class="input-field" placeholder="الرتبة (مثال: وكيل نجم)" />
       <input type="number" id="newMemMonthlyPV" class="input-field" placeholder="النقاط الشهرية الحالية (PV)" />
       <input type="number" id="newMemTotalPV" class="input-field" placeholder="إجمالي النقاط التراكمية (PPV)" />
 
-      <button class="btn-green-grad" onclick="saveMemberData()">حفظ وتحديث نقاط العضو</button>
+      <button type="button" class="btn-green-grad" onclick="saveMemberData()">حفظ وتحديث نقاط العضو</button>
     </div>
 
-    <!-- قسم كتالوج المنتجات -->
+    <!-- قسم الكتالوج -->
     <div id="catalogView" class="card-box hidden">
       <div class="section-title">
         <h2>كتالوج منتجات DXN</h2>
         <p>قائمة المنتجات الأساسية والأسعار والنقاط (PV)</p>
       </div>
 
-      <input type="text" id="searchProductInput" class="input-field" placeholder="🔍 ابحث عن اسم المنتج..." />
+      <input type="text" id="searchProductInput" class="input-field" placeholder="🔍 ابحث عن اسم المنتج..." oninput="renderProducts()" />
 
       <div class="currency-tabs" id="currencyTabs">
-        <button class="tab-btn active" data-currency="usd">دولار ($)</button>
-        <button class="tab-btn" data-currency="sar">سعودي (ر.س)</button>
-        <button class="tab-btn" data-currency="yer_north">يمني شمال (ر.ي)</button>
-        <button class="tab-btn" data-currency="yer_south">يمني جنوب (ر.ي)</button>
+        <button type="button" class="tab-btn active" onclick="setCurrency( usd , this)">دولار ($)</button>
+        <button type="button" class="tab-btn" onclick="setCurrency( sar , this)">سعودي (ر.س)</button>
+        <button type="button" class="tab-btn" onclick="setCurrency( yer_north , this)">يمني شمال (ر.ي)</button>
+        <button type="button" class="tab-btn" onclick="setCurrency( yer_south , this)">يمني جنوب (ر.ي)</button>
       </div>
 
       <div class="category-tabs" id="categoryTabs">
-        <button class="tab-btn active" data-category="all">الكل (46)</button>
-        <button class="tab-btn" data-category="supplements">المكملات الغذائية</button>
-        <button class="tab-btn" data-category="beverages">المشروبات والأغذية</button>
-        <button class="tab-btn" data-category="personal">العناية الشخصية</button>
-        <button class="tab-btn" data-category="skincare">التجميل والبشرة</button>
+        <button type="button" class="tab-btn active" onclick="setCategory( all , this)">الكل (46)</button>
+        <button type="button" class="tab-btn" onclick="setCategory( supplements , this)">المكملات الغذائية</button>
+        <button type="button" class="tab-btn" onclick="setCategory( beverages , this)">المشروبات والأغذية</button>
+        <button type="button" class="tab-btn" onclick="setCategory( personal , this)">العناية الشخصية</button>
+        <button type="button" class="tab-btn" onclick="setCategory( skincare , this)">التجميل والبشرة</button>
       </div>
 
       <div class="products-list" id="productsContainer"></div>
@@ -391,48 +377,207 @@
 </div>
 
 <script>
-  // --- 1. قاعدة بيانات الأعضاء الافتراضية للمشرف (تُحفظ في المتصفح) ---
-  const defaultMembers = {
+  let membersDB = {
     "820111222": { name: "أحمد محمد القحطاني", phone: "771234567", rank: "وكيل نجم (SA)", monthlyPV: 320, totalPV: 4850, lastUpdate: "2026-12-10" },
     "820333444": { name: "سارة علي المنصور", phone: "779876543", rank: "نجم ماسي (SD)", monthlyPV: 1250, totalPV: 28400, lastUpdate: "2026-12-10" },
-    "820555666": { name: "خالد عبدالله اليافعي", phone: "735554443", rank: "موزع (Member)", monthlyPV: 110, totalPV: 640, lastUpdate: "2026-12-09" }
+    "830359827": { name: "علي (مشرف النظام)", phone: "778408430", rank: "نجم ياقوتي (SR)", monthlyPV: 650, totalPV: 12400, lastUpdate: "2026-12-10" }
   };
 
-  function getMembersDB() {
-    const saved = localStorage.getItem("dxn_members_db");
-    if (!saved) {
-      localStorage.setItem("dxn_members_db", JSON.stringify(defaultMembers));
-      return defaultMembers;
-    }
-    return JSON.parse(saved);
-  }
-
-  // --- 2. تسجيل الدخول برقم التلفون ورقم العضوية ---
-  function showAlert(elementId, text, isSuccess) {
-    const el = document.getElementById(elementId);
-    el.textContent = text;
-    el.className = "alert-msg " + (isSuccess ? "alert-success" : "alert-error");
+  function showAlert(id, msg, ok) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = "alert-msg " + (ok ? "alert-success" : "alert-error");
     el.style.display = "block";
   }
 
-  function handleLogin() {
+  function loginNow() {
     const phone = document.getElementById("loginPhone").value.trim();
     const memberId = document.getElementById("loginMemberId").value.trim();
 
     if (!phone || !memberId) {
-      showAlert("loginAlert", "يرجى إدخال رقم التلفون ورقم العضوية في DXN.", false);
+      showAlert("loginAlert", "يرجى إدخال رقم التلفون ورقم العضوية.", false);
       return;
     }
 
-    if (phone.length < 7 || memberId.length < 5) {
-      showAlert("loginAlert", "تأكد من صحة رقم التلفون ورقم العضوية.", false);
-      return;
-    }
-
-    localStorage.setItem("dxn_current_session", JSON.stringify({ phone, memberId }));
     document.getElementById("loginAlert").style.display = "none";
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("dashboardSection").classList.remove("hidden");
-    document.get
+    document.getElementById("welcomeUser").textContent = "عضوية: " + memberId + " | " + phone;
+    showTab("supervisor");
+  }
+
+  function openCatalogNow() {
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("dashboardSection").classList.remove("hidden");
+    document.getElementById("welcomeUser").textContent = "وضع الزائر";
+    showTab("catalog");
+  }
+
+  function backToLogin() {
+    document.getElementById("dashboardSection").classList.add("hidden");
+    document.getElementById("loginSection").classList.remove("hidden");
+  }
+
+  function showTab(tab) {
+    if (tab === "supervisor") {
+      document.getElementById("supervisorView").classList.remove("hidden");
+      document.getElementById("catalogView").classList.add("hidden");
+      document.getElementById("tabSupervisor").classList.add("active");
+      document.getElementById("tabCatalog").classList.remove("active");
+    } else {
+      document.getElementById("supervisorView").classList.add("hidden");
+      document.getElementById("catalogView").classList.remove("hidden");
+      document.getElementById("tabSupervisor").classList.remove("active");
+      document.getElementById("tabCatalog").classList.add("active");
+      renderProducts();
+    }
+  }
+
+  function searchMemberPV() {
+    const id = document.getElementById("searchMemberInput").value.trim();
+    const area = document.getElementById("memberResultArea");
+    if (!id) {
+      area.innerHTML = `<p style="color:#ef4454; font-size:13px;">الرجاء إدخال رقم العضوية أولاً.</p>`;
+      return;
+    }
+    const m = membersDB[id];
+    if (!m) {
+      area.innerHTML = `<div class="member-result-card" style="border-color:#ef4454;"><p style="color:#ef4454; font-size:13px;">⚠️ رقم العضوية (${id}) غير موجود. يمكنك إضافته من النموذج بالأسفل.</p></div>`;
+      return;
+    }
+    const status = m.monthlyPV >= 100 ? "✅ مؤهل للعمولة الشهرية (100+ نقطة)" : "⚠️ أقل من 100 نقطة";
+    area.innerHTML = `
+      <div class="member-result-card">
+        <div class="member-row"><span>الاسم:</span><span class="highlight-val">${m.name}</span></div>
+        <div class="member-row"><span>رقم العضوية:</span><span>${id}</span></div>
+        <div class="member-row"><span>رقم التلفون:</span><span>${m.phone}</span></div>
+        <div class="member-row"><span>الرتبة:</span><span style="color:#f5b041;">${m.rank}</span></div>
+        <div class="member-row"><span>النقاط الشهرية (PV):</span><span class="highlight-val">${m.monthlyPV} نقطة</span></div>
+        <div class="member-row"><span>النقاط التراكمية (PPV):</span><span class="highlight-val">${m.totalPV} نقطة</span></div>
+        <div class="member-row"><span>الحالة:</span><span>${status}</span></div>
+      </div>`;
+  }
+
+  function saveMemberData() {
+    const id = document.getElementById("newMemId").value.trim();
+    const name = document.getElementById("newMemName").value.trim();
+    const phone = document.getElementById("newMemPhone").value.trim() || "غير مسجل";
+    const rank = document.getElementById("newMemRank").value.trim() || "موزع";
+    const monthlyPV = Number(document.getElementById("newMemMonthlyPV").value) || 0;
+    const totalPV = Number(document.getElementById("newMemTotalPV").value) || 0;
+
+    if (!id || !name) {
+      showAlert("adminSaveAlert", "يرجى إدخال رقم العضوية واسم العضو.", false);
+      return;
+    }
+
+    membersDB[id] = { name, phone, rank, monthlyPV, totalPV, lastUpdate: "2026-12-10" };
+    showAlert("adminSaveAlert", "✅ تم حفظ بيانات العضو (" + name + ") بنجاح!", true);
+    document.getElementById("searchMemberInput").value = id;
+    searchMemberPV();
+  }
+
+  const dxnProducts = [
+    { category: "supplements", catName: "المكملات الغذائية", name: "مسحوق فطر الريشي (70 جم)", usd: "$72", sar: "272 ر.س", yer_north: "38,590 ر.ي", yer_south: "116,560 ر.ي", pv: "70 نقطة" },
+    { category: "supplements", catName: "المكملات الغذائية", name: "سبيرولينا أقراص كبير (500 قرص)", usd: "$74", sar: "278 ر.س", yer_north: "39,550 ر.ي", yer_south: "119,460 ر.ي", pv: "70 نقطة" },
+    { category: "supplements", catName: "المكملات الغذائية", name: "سبيرولينا أقراص صغير (120 قرص)", usd: "$22", sar: "83 ر.س", yer_north: "11,860 ر.ي", yer_south: "35,820 ر.ي", pv: "20 نقطة" },
+    { category: "supplements", catName: "المكملات الغذائية", name: "سيريال سبيرولينا بودر (30 كيس)", usd: "$37", sar: "138 ر.س", yer_north: "19,670 ر.ي", yer_south: "59,410 ر.ي", pv: "30 نقطة" },
+    { category: "supplements", catName: "المكملات الغذائية", name: "عرف الأسد أقراص (120 قرص)", usd: "$32", sar: "119 ر.س", yer_north: "16,870 ر.ي", yer_south: "50,960 ر.ي", pv: "29 نقطة" },
+    { category: "supplements", catName: "المكملات الغذائية", name: "كورديسيبس أقراص (120 قرص)", usd: "$72", sar: "269 ر.س", yer_north: "38,190 ر.ي", yer_south: "115,360 ر.ي", pv: "60 نقطة" },
+    { category: "supplements", catName: "المكملات الغذائية", name: "مايكوفيجي بودر (400 جم)", usd: "$69", sar: "260 ر.س", yer_north: "36,940 ر.ي", yer_south: "111,570 ر.ي", pv: "70 نقطة" },
+    { category: "supplements", catName: "المكملات الغذائية", name: "مسحوق ميكوفيتا (30 كيس)", usd: "$325", sar: "1,220 ر.س", yer_north: "173,440 ر.ي", yer_south: "523,890 ر.ي", pv: "300 نقطة" },
+
+    { category: "beverages", catName: "المشروبات والأغذية", name: "قهوة بيضاء لينجزي 3 في 1 (20 كيس)", usd: "$14", sar: "51 ر.س", yer_north: "7,280 ر.ي", yer_south: "21,980 ر.ي", pv: "10 نقاط" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "قهوة الكريمة (20 كيس)", usd: "$16", sar: "60 ر.س", yer_north: "8,530 ر.ي", yer_south: "25,760 ر.ي", pv: "11 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "قهوة لايت لينجزي 3 في 1 (20 كيس)", usd: "$14", sar: "51 ر.س", yer_north: "7,280 ر.ي", yer_south: "21,980 ر.ي", pv: "10 نقاط" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "قهوة كورديسيبس (20 كيس)", usd: "$17", sar: "64 ر.س", yer_north: "9,090 ر.ي", yer_south: "27,450 ر.ي", pv: "11 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "قهوة سوداء لينجزي 2 في 1 (20 كيس)", usd: "$14", sar: "51 ر.س", yer_north: "7,280 ر.ي", yer_south: "21,980 ر.ي", pv: "10 نقاط" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "شاي لينجزي (75 كيس)", usd: "$14", sar: "51 ر.س", yer_north: "7,200 ر.ي", yer_south: "21,740 ر.ي", pv: "10 نقاط" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "شاي ليمونزي (20 كيس)", usd: "$13", sar: "50 ر.س", yer_north: "7,060 ر.ي", yer_south: "21,330 ر.ي", pv: "8 نقاط" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "كوكوزي بودر - مشروب الكاكاو (20 كيس)", usd: "$18", sar: "67 ر.س", yer_north: "9,490 ر.ي", yer_south: "28,660 ر.ي", pv: "13 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "عصير مورينزي صغير (285 مل)", usd: "$19", sar: "71 ر.س", yer_north: "10,070 ر.ي", yer_south: "30,430 ر.ي", pv: "17 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "عصير مورينزي كبير (700 مل)", usd: "$40", sar: "150 ر.س", yer_north: "21,270 ر.ي", yer_south: "64,240 ر.ي", pv: "35 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "عصير مورينزايم (285 مل)", usd: "$19", sar: "71 ر.س", yer_north: "10,070 ر.ي", yer_south: "30,430 ر.ي", pv: "17 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "خل فيناقريتي (700 مل)", usd: "$34", sar: "126 ر.س", yer_north: "17,860 ر.ي", yer_south: "53,940 ر.ي", pv: "30 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "زي مينت بلاس حلوى نعناع (12 كيس)", usd: "$28", sar: "106 ر.س", yer_north: "15,060 ر.ي", yer_south: "45,480 ر.ي", pv: "20 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "مربى الأناناس (440 جم)", usd: "$7", sar: "28 ر.س", yer_north: "3,940 ر.ي", yer_south: "11,910 ر.ي", pv: "6 نقاط" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "زيت جوز الهند البكر (500 مل)", usd: "$24", sar: "92 ر.س", yer_north: "13,030 ر.ي", yer_south: "39,360 ر.ي", pv: "22 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "عسل سدر طبيعي (450 جم)", usd: "$45", sar: "169 ر.س", yer_north: "24,060 ر.ي", yer_south: "72,690 ر.ي", pv: "35 نقطة" },
+    { category: "beverages", catName: "المشروبات والأغذية", name: "ملح الهيمالايا (650 جم)", usd: "$9", sar: "32 ر.س", yer_north: "4,560 ر.ي", yer_south: "13,770 ر.ي", pv: "6 نقاط" },
+
+    { category: "personal", catName: "العناية الشخصية", name: "معجون الأسنان جانوزهي بلس (150 جم)", usd: "$8", sar: "28 ر.س", yer_north: "4,050 ر.ي", yer_south: "12,240 ر.ي", pv: "6 نقاط" },
+    { category: "personal", catName: "العناية الشخصية", name: "معجون أسنان جانوزهي صغير (4×40 جم)", usd: "$13", sar: "47 ر.س", yer_north: "6,720 ر.ي", yer_south: "20,290 ر.ي", pv: "10 نقاط" },
+    { category: "personal", catName: "العناية الشخصية", name: "صابون جانوزهي (قطعة واحدة)", usd: "$4", sar: "15 ر.س", yer_north: "2,190 ر.ي", yer_south: "6,600 ر.ي", pv: "5 نقاط" },
+    { category: "personal", catName: "العناية الشخصية", name: "شامبو جانوزهي (250 مل)", usd: "$11", sar: "40 ر.س", yer_north: "5,680 ر.ي", yer_south: "17,150 ر.ي", pv: "11 نقطة" },
+    { category: "personal", catName: "العناية الشخصية", name: "شامبو جانوزهي بلس (250 مل)", usd: "$13", sar: "47 ر.س", yer_north: "6,690 ر.ي", yer_south: "20,210 ر.ي", pv: "11 نقطة" },
+    { category: "personal", catName: "العناية الشخصية", name: "رغوة جسم جانوزهي (250 مل)", usd: "$11", sar: "40 ر.س", yer_north: "5,680 ر.ي", yer_south: "17,150 ر.ي", pv: "11 نقطة" },
+    { category: "personal", catName: "العناية الشخصية", name: "بودرة التالك (250 جم)", usd: "$9", sar: "35 ر.س", yer_north: "4,930 ر.ي", yer_south: "14,890 ر.ي", pv: "8 نقاط" },
+    { category: "personal", catName: "العناية الشخصية", name: "كريم شجرة الشاي (30 جم)", usd: "$8", sar: "28 ر.س", yer_north: "4,050 ر.ي", yer_south: "12,240 ر.ي", pv: "6 نقاط" },
+    { category: "personal", catName: "العناية الشخصية", name: "زيت تدليك جانو (75 مل)", usd: "$11", sar: "40 ر.س", yer_north: "5,700 ر.ي", yer_south: "17,230 ر.ي", pv: "9 نقاط" },
+    { category: "personal", catName: "العناية الشخصية", name: "زيت الأطفال تشوبي (200 مل)", usd: "$8", sar: "30 ر.س", yer_north: "4,240 ر.ي", yer_south: "12,800 ر.ي", pv: "7 نقاط" },
+    { category: "personal", catName: "العناية الشخصية", name: "فرش أسنان للكبار / للأطفال", usd: "$4", sar: "14 ر.س", yer_north: "2,000 ر.ي", yer_south: "6,040 ر.ي", pv: "نقطتان" },
+
+    { category: "skincare", catName: "التجميل والبشرة", name: "منظف للبشرة جانوزهي (150 مل)", usd: "$36", sar: "136 ر.س", yer_north: "19,320 ر.ي", yer_south: "58,360 ر.ي", pv: "30 نقطة" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "تونر جانوزهي (150 مل)", usd: "$36", sar: "136 ر.س", yer_north: "19,320 ر.ي", yer_south: "58,360 ر.ي", pv: "30 نقطة" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "مرطب مايكرو مستحلب جانوزهي (50 مل)", usd: "$41", sar: "152 ر.س", yer_north: "21,670 ر.ي", yer_south: "65,450 ر.ي", pv: "35 نقطة" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "أحمر الشفاه جانوزهي (ألوان متعددة)", usd: "$16", sar: "62 ر.س", yer_north: "8,770 ر.ي", yer_south: "26,480 ر.ي", pv: "13 نقطة" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "منظف وجه ألوفيرا (100 مل)", usd: "$8", sar: "32 ر.س", yer_north: "4,500 ر.ي", yer_south: "13,600 ر.ي", pv: "7 نقاط" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "تونر مرطب ألوفيرا (100 مل)", usd: "$8", sar: "32 ر.س", yer_north: "4,500 ر.ي", yer_south: "13,600 ر.ي", pv: "7 نقاط" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "أكوا جل ألوفيرا (50 مل)", usd: "$16", sar: "59 ر.س", yer_north: "8,370 ر.ي", yer_south: "25,280 ر.ي", pv: "13 نقطة" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "كريم تغذية ألوفيرا (30 مل)", usd: "$11", sar: "42 ر.س", yer_north: "5,920 ر.ي", yer_south: "17,870 ر.ي", pv: "9 نقاط" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "لوشن ألوفيرا مرطب اليدين والجسم (250 مل)", usd: "$8", sar: "32 ر.س", yer_north: "4,500 ر.ي", yer_south: "13,600 ر.ي", pv: "7 نقاط" },
+    { category: "skincare", catName: "التجميل والبشرة", name: "مقشر البابايا (120 مل)", usd: "$12", sar: "44 ر.س", yer_north: "6,180 ر.ي", yer_south: "18,680 ر.ي", pv: "10 نقاط" }
+  ];
+
+  let curCurrency = "usd";
+  let curCategory = "all";
+
+  function setCurrency(c, btn) {
+    curCurrency = c;
+    document.querySelectorAll("#currencyTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProducts();
+  }
+
+  function setCategory(cat, btn) {
+    curCategory = cat;
+    document.querySelectorAll("#categoryTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProducts();
+  }
+
+  function renderProducts() {
+    const q = (document.getElementById("searchProductInput").value || "").toLowerCase();
+    const box = document.getElementById("productsContainer");
+    box.innerHTML = "";
+
+    const list = dxnProducts.filter(p => {
+      const okCat = curCategory === "all" || p.category === curCategory;
+      const okSearch = p.name.toLowerCase().includes(q);
+      return okCat && okSearch;
+    });
+
+    if (list.length === 0) {
+      box.innerHTML = `<p style="text-align:center; color:#888; padding:14px;">لا توجد منتجات مطابقة.</p>`;
+      return;
+    }
+
+    list.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "product-card";
+      div.innerHTML = `
+        <div>
+          <div class="product-title">${p.name}</div>
+          <div class="product-meta">القسم: ${p.catName}</div>
+          <span class="pv-badge">⭐ ${p.pv}</span>
+        </div>
+        <div class="product-price">${p[curCurrency]}</div>`;
+      box.appendChild(div);
+    });
+  }
+</script>
+
+</body>
+</html>
 
   
