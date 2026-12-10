@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تطبيق مشرفي ورواد DXN</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family:  Segoe UI , Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #16161e;
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-header h1 {
+      font-size: 26px;
+      color: #00d285;
+      line-height: 1.4;
+    }
+
+    .brand-header p {
+      font-size: 14px;
+      color: #a1a5b7;
+      margin-top: 4px;
+    }
+
+    .card-box {
+      background-color: #21222c;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+
+    .btn-red {
+      background-color: #ef4454;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-green-grad {
+      width: 100%;
+      background: linear-gradient(90deg, #00c6ff, #00e699);
+      color: #111;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-green-grad:hover {
+      opacity: 0.92;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      font-size: 13px;
+      color: #a1a5b7;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid #323444;
+      background-color: #181920;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: #00d285;
+    }
+
+    /* شريط التنقل بين أقسام النظام */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #323444;
+      background-color: #181920;
+      color: #b5b8c5;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .nav-tab.active {
+      background-color: #00d285;
+      color: #111;
+      border-color: #00d285;
+    }
+
+    /* بطاقة نتيجة بحث العضو للمشرف */
+    .member-result-card {
+      background-color: #181920;
+      border: 1px solid #00d285;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid #282a36;
+      font-size: 14px;
+    }
+
+    .member-row:last-child {
+      border-bottom: none;
+    }
+
+    .highlight-val {
+      color: #00d285;
+      font-weight: bold;
+    }
+
+    /* تبويبات العملات والأقسام في الكتالوج */
+    .currency-tabs, .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background-color: #181920;
+      color: #b5b8c5;
+      border: 1px solid #2e303e;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background-color: #00d285;
+      color: #111;
+      font-weight: bold;
+      border-color: #00d285;
+    }
+
+    .category-tabs .tab-btn.active {
+      background-color: #ef4454;
+      color: #fff;
+      border-color: #ef4454;
+    }
+
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .product-card {
+      background-color: #181920;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #2a2c38;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .product-meta {
+      font-size: 12px;
+      color: #a1a5b7;
+    }
+
+    .pv-badge {
+      display: inline-block;
+      background-color: #272936;
+      color: #f5b041;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #00d285;
+      text-align: left;
+      min-width: 90px;
+    }
+
+    .alert-msg {
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .alert-success {
+      background-color: rgba(0, 210, 133, 0.15);
+      color: #00d285;
+      border: 1px solid #00d285;
+    }
+
+    .alert-error {
+      background-color: rgba(239, 68, 84, 0.15);
+      color: #ef4454;
+      border: 1px solid #ef4454;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: #8b8fa3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- العنوان العلوي -->
+  <div class="brand-header">
+    <h1>تطبيق مشرفي ورواد DXN</h1>
+    <p>إدارة الأعضاء، النقاط والمنتجات بكل احترافية</p>
+  </div>
+
+  <!-- 1. شاشة تسجيل الدخول (رقم التلفون ورقم العضوية فقط) -->
+  <div id="loginSection" class="card-box">
+    <div class="top-bar">
+      <button class="btn-red" onclick="switchView( catalogDirect )">📦 تصفح الكتالوج مباشرة</button>
+    </div>
+
+    <div class="section-title">
+      <h2>تسجيل دخول الأعضاء والمشرفين</h2>
+      <p>أدخل رقم التلفون ورقم عضويتك في DXN للمتابعة</p>
+    </div>
+
+    <div id="loginAlert" class="alert-msg"></div>
+
+    <input type="tel" id="loginPhone" class="input-field" placeholder="رقم التلفون (مثال: 77XXXXXXX)" />
+    <input type="text" id="loginMemberId" class="input-field" placeholder="رقم العضوية في DXN (مثال: 820XXXXXX)" />
+
+    <button class="btn-green-grad" onclick="handleLogin()">دخول للنظام</button>
+  </div>
+
+  <!-- 2. لوحة النظام الرئيسية (بعد الدخول أو تصفح الكتالوج) -->
+  <div id="dashboardSection" class="hidden">
+    <div class="top-bar">
+      <button class="btn-red" onclick="logout()">⬅ العودة للرئيسية</button>
+      <span id="welcomeUser" style="font-size: 13px; color: #00d285;"></span>
+    </div>
+
+    <!-- أزرار التنقل بين مراقبة الأعضاء والكتالوج -->
+    <div class="nav-tabs">
+      <button id="tabSupervisor" class="nav-tab active" onclick="showMainTab( supervisor )">📊 مراقبة نقاط الأعضاء</button>
+      <button id="tabCatalog" class="nav-tab" onclick="showMainTab( catalog )">📦 كتالوج المنتجات (46)</button>
+    </div>
+
+    <!-- قسم مراقبة المشرف لنقاط الأعضاء -->
+    <div id="supervisorView" class="card-box">
+      <div class="section-title">
+        <h2>مراقبة نقاط الأعضاء (للمشرفين)</h2>
+        <p>أدخل رقم عضوية العضو للاستعلام عن نقاطه الشهرية والتراكمية</p>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <input type="text" id="searchMemberInput" class="input-field" style="margin-bottom: 0;" placeholder="أدخل رقم العضوية (مثال: 820111222)" />
+        <button class="btn-red" style="background-color: #00d285; color: #111; white-space: nowrap;" onclick="searchMemberPV()">🔍 فحص</button>
+      </div>
+
+      <div id="memberResultArea"></div>
+
+      <hr style="border: 0; border-top: 1px solid #323444; margin: 20px 0;" />
+
+      <!-- نموذج إضافة أو تحديث نقاط عضو من قبل المشرف -->
+      <div class="section-title">
+        <h3 style="font-size: 17px; color: #f5b041;">➕ إضافة / تحديث بيانات ونقاط عضو</h3>
+      </div>
+      <div id="adminSaveAlert" class="alert-msg"></div>
+
+      <input type="text" id="newMemId" class="input-field" placeholder="رقم عضوية العضو (مثال: 820555666)" />
+      <input type="text" id="newMemName" class="input-field" placeholder="اسم العضو الثلاثي" />
+      <input type="tel" id="newMemPhone" class="input-field" placeholder="رقم تلفون العضو" />
+      <input type="text" id="newMemRank" class="input-field" placeholder="الرتبة (مثال: موزع، وكيل نجم، نجم ياقوتي)" />
+      <input type="number" id="newMemMonthlyPV" class="input-field" placeholder="النقاط الشهرية الحالية (PV)" />
+      <input type="number" id="newMemTotalPV" class="input-field" placeholder="إجمالي النقاط التراكمية (PPV)" />
+
+      <button class="btn-green-grad" onclick="saveMemberData()">حفظ وتحديث نقاط العضو</button>
+    </div>
+
+    <!-- قسم كتالوج المنتجات -->
+    <div id="catalogView" class="card-box hidden">
+      <div class="section-title">
+        <h2>كتالوج منتجات DXN</h2>
+        <p>قائمة المنتجات الأساسية والأسعار والنقاط (PV)</p>
+      </div>
+
+      <input type="text" id="searchProductInput" class="input-field" placeholder="🔍 ابحث عن اسم المنتج..." />
+
+      <div class="currency-tabs" id="currencyTabs">
+        <button class="tab-btn active" data-currency="usd">دولار ($)</button>
+        <button class="tab-btn" data-currency="sar">سعودي (ر.س)</button>
+        <button class="tab-btn" data-currency="yer_north">يمني شمال (ر.ي)</button>
+        <button class="tab-btn" data-currency="yer_south">يمني جنوب (ر.ي)</button>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="all">الكل (46)</button>
+        <button class="tab-btn" data-category="supplements">المكملات الغذائية</button>
+        <button class="tab-btn" data-category="beverages">المشروبات والأغذية</button>
+        <button class="tab-btn" data-category="personal">العناية الشخصية</button>
+        <button class="tab-btn" data-category="skincare">التجميل والبشرة</button>
+      </div>
+
+      <div class="products-list" id="productsContainer"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    جميع الحقوق محفوظة © 2026 - DXN World
+  </div>
+</div>
+
+<script>
+  // --- 1. قاعدة بيانات الأعضاء الافتراضية للمشرف (تُحفظ في المتصفح) ---
+  const defaultMembers = {
+    "820111222": { name: "أحمد محمد القحطاني", phone: "771234567", rank: "وكيل نجم (SA)", monthlyPV: 320, totalPV: 4850, lastUpdate: "2026-12-10" },
+    "820333444": { name: "سارة علي المنصور", phone: "779876543", rank: "نجم ماسي (SD)", monthlyPV: 1250, totalPV: 28400, lastUpdate: "2026-12-10" },
+    "820555666": { name: "خالد عبدالله اليافعي", phone: "735554443", rank: "موزع (Member)", monthlyPV: 110, totalPV: 640, lastUpdate: "2026-12-09" }
+  };
+
+  function getMembersDB() {
+    const saved = localStorage.getItem("dxn_members_db");
+    if (!saved) {
+      localStorage.setItem("dxn_members_db", JSON.stringify(defaultMembers));
+      return defaultMembers;
+    }
+    return JSON.parse(saved);
+  }
+
+  // --- 2. تسجيل الدخول برقم التلفون ورقم العضوية ---
+  function showAlert(elementId, text, isSuccess) {
+    const el = document.getElementById(elementId);
+    el.textContent = text;
+    el.className = "alert-msg " + (isSuccess ? "alert-success" : "alert-error");
+    el.style.display = "block";
+  }
+
+  function handleLogin() {
+    const phone = document.getElementById("loginPhone").value.trim();
+    const memberId = document.getElementById("loginMemberId").value.trim();
+
+    if (!phone || !memberId) {
+      showAlert("loginAlert", "يرجى إدخال رقم التلفون ورقم العضوية في DXN.", false);
+      return;
+    }
+
+    if (phone.length < 7 || memberId.length < 5) {
+      showAlert("loginAlert", "تأكد من صحة رقم التلفون ورقم العضوية.", false);
+      return;
+    }
+
+    localStorage.setItem("dxn_current_session", JSON.stringify({ phone, memberId }));
+    document.getElementById("loginAlert").style.display = "none";
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("dashboardSection").classList.remove("hidden");
+    document.get
+
+  
